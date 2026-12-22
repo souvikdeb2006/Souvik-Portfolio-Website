@@ -11,7 +11,7 @@ const marks={LinkedIn:"fa-linkedin-in",GitHub:"fa-github",Facebook:"fa-facebook-
 for(const[n,u]of Object.entries(LINKS)){const a=document.createElement("a");a.innerHTML="<b></b><span></span>";a.firstChild.innerHTML=`<i class="fa-brands ${marks[n]}" aria-hidden="true"></i>`;a.setAttribute("aria-label",n+" (opens in a new tab)");a.lastChild.textContent=n;if(safe(u)){a.href=u;a.target="_blank";a.rel="noopener"}else a.title="Link not added yet";$("#social").append(a)}
 // Sample design slides: replace name, text and art with your real work.
 const DESIGNS=[
-{name:"Chronex Watch Poster",text:"",tech:["Photoshop","Illustrator"],img:"watch-poster.jpg",ar:"1080/1380"},
+{name:"Chronex Watch Poster",text:"",tech:["Photoshop","Illustrator"],img:"images/watch-poster.jpg",ar:"1080/1380"},
 {name:"Pizza Promo Poster",text:"",tech:["Photoshop","Illustrator"],img:"pizza-poster.jpg",ar:"1200/1800"},
 {name:"LXS Logo Design",text:"",tech:["Illustrator"],img:"lxs-logo.png",ar:"500/500"},
 {name:"Nike Air Force 1 Campaign",text:"",tech:["Photoshop","Illustrator"],img:"nike-air-force-1.jpg",ar:"1200/1800"}];
