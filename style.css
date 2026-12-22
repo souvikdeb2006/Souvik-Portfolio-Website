@@ -128,3 +128,38 @@ img{max-width:100%}
   body section{padding:22px 14px}
 }
 
+
+/* ===== Desktop / tablet (721px+): wider, centered, balanced container. Phones keep the rules above. ===== */
+@media(min-width:721px){
+  body section{max-width:1180px;padding:44px clamp(28px,4vw,52px)}
+  body #home{
+    padding:clamp(52px,6vw,72px) clamp(28px,4vw,52px);
+    min-height:clamp(420px,58vh,600px);
+    grid-template-columns:minmax(0,min(360px,38%)) minmax(0,1fr);
+    gap:clamp(28px,5vw,72px);
+  }
+  body #home .photo{width:100%;margin:0}
+  h1{font-size:clamp(2.3rem,4.6vw,4.2rem);text-wrap:balance}
+  h2{margin-bottom:28px}
+  .skills{gap:clamp(20px,3vw,40px)}
+  body #contact{padding-bottom:44px}
+}
+@media(min-width:1500px){body section{max-width:1240px}}
+
+/* ===== Layout fix: one centred column, fluid spacing (menu rules untouched) ===== */
+body section{width:calc(100% - 32px);max-width:1040px;margin:16px auto 28px;padding:clamp(24px,4vw,44px) clamp(16px,4vw,48px)}
+h2{margin-bottom:clamp(16px,2.5vw,24px)}
+.langs{display:flex;flex-wrap:wrap;gap:12px;padding:0;list-style:none}
+.langs li{padding:8px 18px;border:1px solid var(--line);border-radius:99px;background:#2ee6d612}
+.social{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media(min-width:721px){
+  body #home{min-height:0;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:clamp(28px,5vw,56px);padding:48px clamp(28px,4vw,48px)}
+  h1{font-size:clamp(2.3rem,5vw,3.6rem)}
+  .skills{grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+}
+@media(max-width:720px){
+  body section{width:calc(100% - 20px);margin:12px auto 22px}
+  body #home{padding-top:76px}
+  .social{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+}
+@media(max-width:340px){.social{grid-template-columns:1fr}}
