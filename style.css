@@ -195,3 +195,7 @@ body #contact{padding-bottom:clamp(20px,3vw,32px)}
 /* ===== Full width on every screen ===== */
 html,body{width:100%;margin:0;padding-left:0;padding-right:0}
 body section{width:100%;max-width:none;margin-left:0;margin-right:0}
+
+/* ===== Hero details ===== */
+#home .meta{display:flex;justify-content:center;align-items:center;gap:8px;margin-top:8px}
+.meta svg{width:1.1em;height:1.1em;flex:none;fill:none;stroke:var(--teal);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
