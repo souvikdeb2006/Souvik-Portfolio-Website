@@ -145,3 +145,49 @@ img{max-width:100%}
   body #contact{padding-bottom:44px}
 }
 @media(min-width:1500px){body section{max-width:1240px}}
+
+/* ===== Layout fix: one centred column, fluid spacing (menu rules untouched) ===== */
+body section{width:calc(100% - 32px);max-width:1040px;margin:16px auto 28px;padding:clamp(24px,4vw,44px) clamp(16px,4vw,48px)}
+h2{margin-bottom:clamp(16px,2.5vw,24px)}
+.langs{display:flex;flex-wrap:wrap;gap:12px;padding:0;list-style:none}
+.langs li{padding:8px 18px;border:1px solid var(--line);border-radius:99px;background:#2ee6d612}
+.social{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media(min-width:721px){
+  body #home{min-height:0;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:clamp(28px,5vw,56px);padding:48px clamp(28px,4vw,48px)}
+  h1{font-size:clamp(2.3rem,5vw,3.6rem)}
+  .skills{grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+}
+@media(max-width:720px){
+  body section{width:calc(100% - 20px);margin:12px auto 22px}
+  body #home{padding-top:76px}
+  .social{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+}
+@media(max-width:340px){.social{grid-template-columns:1fr}}
+
+/* ===== Compact layout ===== */
+body{padding-bottom:8px}
+body section{max-width:960px;margin:10px auto 20px;padding:clamp(20px,3vw,32px) clamp(16px,3vw,32px)}
+.car .stage{height:530px}.car .card{height:510px}
+.car[data-k="design"] .stage{height:530px}.car[data-k="design"] .card{height:510px}
+.car[data-k="projects"] .stage{height:340px}.car[data-k="projects"] .card{height:320px}
+body #contact{padding-bottom:clamp(20px,3vw,32px)}
+@media(max-width:720px){
+  body section{width:calc(100% - 16px);margin:8px auto 18px}
+  body #home{padding-top:64px;gap:18px}
+}
+/* ===== Open menu: hero content moves clear of the dial ===== */
+#home,#home .photo{transition:padding .35s,width .35s,margin .35s}
+@media(min-width:721px){
+  body:has(nav:not(.closed)) #home{padding-right:max(32px,calc(136px - max(16px,(100vw - 960px)/2)))}
+}
+@media(max-width:720px){
+  body:has(nav:not(.closed)) #home{padding-top:300px}
+}
+@media(prefers-reduced-motion:reduce){#home,#home .photo{transition:none}}
+
+/* ===== Laptop: full width ===== */
+@media(min-width:721px){
+  body{margin-left:0;margin-right:0;padding-left:0;padding-right:0}
+  body section{width:100%;max-width:none;margin-left:0;margin-right:0}
+  body:has(nav:not(.closed)) #home{padding-right:136px}
+}
