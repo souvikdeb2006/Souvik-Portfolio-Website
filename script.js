@@ -11,11 +11,11 @@ const marks={LinkedIn:"fa-linkedin-in",GitHub:"fa-github",Facebook:"fa-facebook-
 for(const[n,u]of Object.entries(LINKS)){const a=document.createElement("a");a.innerHTML="<b></b><span></span>";a.firstChild.innerHTML=`<i class="fa-brands ${marks[n]}" aria-hidden="true"></i>`;a.setAttribute("aria-label",n+" (opens in a new tab)");a.lastChild.textContent=n;if(safe(u)){a.href=u;a.target="_blank";a.rel="noopener"}else a.title="Link not added yet";$("#social").append(a)}
 // Sample design slides: replace name, text and art with your real work.
 const DESIGNS=[
-{name:"Chronex Watch Poster",text:"Product Poster For A Precision Mechanical Timepiece",tech:["Photoshop","Illustrator"],img:"watch-poster.jpg",ar:"1080/1380"},
-{name:"Pizza Promo Poster",text:"Promo Poster For a 35%Off Pizza Deal",tech:["Photoshop","Illustrator"],img:"pizza-poster.jpg",ar:"1200/1800"},
-{name:"LXS Logo Design",text:"Logo For Life X Souvik",tech:["Illustrator"],img:"lxs-logo.png",ar:"500/500"}, 
-  {name:"RichBrew Coffee Ad",text:"Premium Instant Coffee AD For DreamMart Ltd",tech:["Photoshop","Illustrator"],img:"richbrew-coffee-ad.png",ar:"1080/1380"},
-{name:"Nike Air Force 1 Campaign",text:"Campaign Poster For The Nike Air Froce 1",tech:["Photoshop","Illustrator"],img:"nike-air-force-1.jpg",ar:"1200/1800"}];
+{name:"Chronex Watch Poster",text:"",tech:["Photoshop","Illustrator"],img:"watch-poster.jpg",ar:"1080/1380"},
+{name:"Pizza Promo Poster",text:"",tech:["Photoshop","Illustrator"],img:"pizza-poster.jpg",ar:"1200/1800"},
+{name:"LXS Logo Design",text:"",tech:["Illustrator"],img:"lxs-logo.png",ar:"500/500"}, 
+  {name:"RichBrew Coffee Ad",text:"",tech:["Photoshop","Illustrator"],img:"richbrew-coffee-ad.png",ar:"1080/1380"},
+{name:"Nike Air Force 1 Campaign",text:"",tech:["Photoshop","Illustrator"],img:"nike-air-force-1.jpg",ar:"1200/1800"}];
 function carousel(root,data){const q=s=>root.querySelector(s),stage=q(".stage"),n=data.length;let cur=0,x0=null,moved=false;
 const cards=data.map((p,i)=>{const c=document.createElement("article");c.className="card";c.innerHTML=(p.art||p.img?`<div class="art" style="background:${p.img?`url(${p.img}) center/100% 100% no-repeat`:p.bg}${p.img?`;height:auto;aspect-ratio:${p.ar}`:""}">${p.art||""}</div>`:"")+`<h3 ${p.art||p.img?'style="margin:0"':""}>${p.name}</h3>${p.text?`<p>${p.text}</p>`:""}<div class="pills">${p.tech.map(t=>`<span>${t}</span>`).join("")}</div>`+(safe(p.url||"")?`<a style="color:var(--teal)" href="${p.url}" target="_blank" rel="noopener">Open project</a>`:"");c.onclick=()=>{if(!moved)go(i)};stage.append(c);return c});
 function go(i){cur=(i+n)%n;cards.forEach((c,k)=>{let d=(k-cur+n)%n;if(d>n/2)d-=n;const a=Math.abs(d);c.style.transform=`translateX(${d*62}%) translateZ(${-a*170}px) rotateY(${-d*32}deg)`;c.style.opacity=a>1?.25:a?.6:1;c.style.zIndex=10-a});q(".count").textContent=`${cur+1} of ${n}`}
