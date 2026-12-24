@@ -14,7 +14,7 @@ const DESIGNS=[
 {name:"Chronex Watch Poster",text:"",tech:["Photoshop","Illustrator"],img:"watch-poster.jpg",ar:"1080/1380"},
 {name:"Pizza Promo Poster",text:"",tech:["Photoshop","Illustrator"],img:"pizza-poster.jpg",ar:"1200/1800"},
 {name:"LXS Logo Design",text:"",tech:["Illustrator"],img:"lxs-logo.png",ar:"500/500"}, 
-  {name:"RichBrew Coffee Ad",text:"",tech:["Photoshop","Illustrator"],img:"rich-coffee-ad.png",ar:"1080/1380"},
+  {name:"RichBrew Coffee Ad",text:"",tech:["Photoshop","Illustrator"],img:"richbrew-coffee-ad.png",ar:"1080/1380"},
 {name:"Nike Air Force 1 Campaign",text:"",tech:["Photoshop","Illustrator"],img:"nike-air-force-1.jpg",ar:"1200/1800"}];
 function carousel(root,data){const q=s=>root.querySelector(s),stage=q(".stage"),n=data.length;let cur=0,x0=null,moved=false;
 const cards=data.map((p,i)=>{const c=document.createElement("article");c.className="card";c.innerHTML=(p.art||p.img?`<div class="art" style="background:${p.img?`url(${p.img}) center/100% 100% no-repeat`:p.bg}${p.img?`;height:auto;aspect-ratio:${p.ar}`:""}">${p.art||""}</div>`:"")+`<h3 ${p.art||p.img?'style="margin:0"':""}>${p.name}</h3>${p.text?`<p>${p.text}</p>`:""}<div class="pills">${p.tech.map(t=>`<span>${t}</span>`).join("")}</div>`+(safe(p.url||"")?`<a style="color:var(--teal)" href="${p.url}" target="_blank" rel="noopener">Open project</a>`:"");c.onclick=()=>{if(!moved)go(i)};stage.append(c);return c});
