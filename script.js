@@ -26,36 +26,57 @@ addEventListener("pointerup",e=>{if(x0===null)return;const d=e.clientX-x0;x0=nul
 addEventListener("pointercancel",()=>x0=null);
 go(0)}
 document.querySelectorAll(".car").forEach(r=>carousel(r,r.dataset.k==="design"?DESIGNS:PROJECTS));
+// ---- Top navigation bar ----
+const ids=["home","projects","design","skills","languages","contact"];
+const tnav=$("#topnav nav"),pill=$("#topnav .pill"),bar=$("#topnav .progress"),links=[...tnav.querySelectorAll("a")];
+let active=-1,lock=0;
+function place(k,instant){
+  const a=links[k];if(!a)return;
+  pill.style.transition=instant?"none":"";
+  pill.style.width=a.offsetWidth+"px";pill.style.transform=`translateX(${a.offsetLeft}px)`;
+  if(instant){pill.offsetWidth;pill.style.transition=""}
+  if(tnav.scrollWidth>tnav.clientWidth)tnav.scrollTo({left:a.offsetLeft-(tnav.clientWidth-a.offsetWidth)/2,behavior:instant?"auto":"smooth"});
+}
+function mark(k,instant){
+  if(k===active&&!instant)return;
+  active=k;
+  links.forEach((a,i)=>{a.classList.toggle("on",i===k);i===k?a.setAttribute("aria-current","true"):a.removeAttribute("aria-current")});
+  place(k,instant);
+}
 let ignoreClick=false;
-const ids=["home","projects","skills","languages","contact"],angle=i=>-64+i*32,dial=$("#dial"),nav=$("nav"),hub=$("#hub");
-for(let a=-90;a<=90;a+=10){const t=document.createElement("span");t.className="tick";t.style.transform=`rotate(${a}deg)`;dial.append(t)}
-let active=0;
-function mark(k){active=k;links.forEach((a,i)=>a.classList.toggle("on",i===k));$("#hand").style.transform=`rotate(${-angle(k)}deg)`}
-const links=ids.map((id,i)=>{const a=document.createElement("a"),r=angle(i)*Math.PI/180;a.href="#"+id;a.textContent=id.toUpperCase();a.draggable=false;a.style.left=100-62*Math.cos(r)+"%";a.style.top=50+38*Math.sin(r)+"%";a.onclick=e=>{e.preventDefault();if(ignoreClick)return;mark(i);$("#"+id).scrollIntoView({behavior:"instant"});set(false)};dial.append(a);return a});
-function set(o){nav.classList.toggle("closed",!o);hub.setAttribute("aria-expanded",o);hub.textContent=o?"Close":"Menu"}
-hub.onclick=()=>{if(ignoreClick)return;set(nav.classList.contains("closed"))};
-addEventListener("click",e=>{if(!nav.contains(e.target))set(false)});
-addEventListener("keydown",e=>{if(e.key==="Escape")set(false)});
-function spy(){let k=0;[["home",0],["projects",1],["design",1],["skills",2],["languages",3],["contact",4]].forEach(([id,i])=>{if($("#"+id).getBoundingClientRect().top<innerHeight*.45)k=i});if(innerHeight+scrollY>=document.body.scrollHeight-4)k=4;mark(k);nav.hidden=k!==0;set(false)}
-addEventListener("scroll",spy,{passive:true});spy();
+function go(i){
+  lock=Date.now()+700;mark(i);
+  ids[i]==="home"?scrollTo({top:0,behavior:"smooth"}):$("#"+ids[i]).scrollIntoView({behavior:"smooth",block:"start"});
+}
+links.forEach((a,i)=>a.onclick=e=>{e.preventDefault();if(ignoreClick)return;go(i)});
 
-// ---- Touch / pen: drag a finger over the menu to highlight items, lift to go (mouse keeps hover + click) ----
-let hl=null,tracking=false,openedByHub=false;
-const pick=(x,y)=>{const el=document.elementFromPoint(x,y),a=el&&el.closest?el.closest("#dial a"):null;return links.includes(a)?a:null};
+// Touch / pen: put a finger on the bar and drag across the items. Each one lights up under the finger; lift to go there.
+// (Mouse: the same highlight comes from hovering, see CSS.)
+let hl=null,tracking=false;
+const pick=(x,y)=>{const el=document.elementFromPoint(x,y),a=el&&el.closest?el.closest("#topnav a"):null;return links.includes(a)?a:null};
 function light(a){if(hl===a)return;links.forEach(l=>l.classList.toggle("hl",l===a));hl=a}
-dial.addEventListener("pointerdown",e=>{if(e.pointerType==="mouse")return;tracking=true;light(pick(e.clientX,e.clientY))});
-hub.addEventListener("pointerdown",e=>{if(e.pointerType==="mouse")return;if(nav.classList.contains("closed")){set(true);openedByHub=true}tracking=true});
+tnav.addEventListener("pointerdown",e=>{if(e.pointerType==="mouse")return;tracking=true;light(pick(e.clientX,e.clientY))});
 addEventListener("pointermove",e=>{if(tracking)light(pick(e.clientX,e.clientY))});
-function endTouch(e,cancelled){
+function endTouch(cancelled){
   if(!tracking)return;tracking=false;
   const a=hl;light(null);
-  if(a||openedByHub){ignoreClick=true;setTimeout(()=>ignoreClick=false,450)}
-  openedByHub=false;
-  if(a&&!cancelled){const i=links.indexOf(a);mark(i);$("#"+ids[i]).scrollIntoView({behavior:"instant"});set(false)}
+  if(a){ignoreClick=true;setTimeout(()=>ignoreClick=false,450);if(!cancelled)go(links.indexOf(a))}
 }
-addEventListener("pointerup",e=>endTouch(e,false));
-addEventListener("pointercancel",e=>endTouch(e,true));
+addEventListener("pointerup",()=>endTouch(false));
+addEventListener("pointercancel",()=>endTouch(true));
 addEventListener("blur",()=>{tracking=false;light(null)});
+function spy(){
+  let k=0;ids.forEach((id,i)=>{if($("#"+id).getBoundingClientRect().top<innerHeight*.4)k=i});
+  if(innerHeight+scrollY>=document.documentElement.scrollHeight-4)k=ids.length-1;
+  if(Date.now()>lock)mark(k);
+  const max=document.documentElement.scrollHeight-innerHeight;
+  bar.style.setProperty("--p",max>0?Math.min(1,Math.max(0,scrollY/max)):0);
+}
+addEventListener("scroll",spy,{passive:true});
+addEventListener("resize",()=>{place(active,true);spy()});
+mark(0,true);spy();
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>place(active,true));
+addEventListener("load",()=>place(active,true));
 
 // ---- Clean reload: always start fresh at Home, never restore a half-finished state ----
 if("scrollRestoration"in history)history.scrollRestoration="manual";
